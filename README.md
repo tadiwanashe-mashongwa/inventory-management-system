@@ -1,88 +1,100 @@
-# Inventory Management System
+# StockFlow
 
-A backend-focused Inventory Management System built with Java and Spring Boot, designed to manage products, inventory balances, stock movements, procurement, and order fulfilment.
+**Inventory Management System**
 
-## Project Overview
+> Control your inventory. Simplify your operations.
 
-The Inventory Management System (IMS) provides a centralized platform for managing business inventory.
+StockFlow is a backend-focused inventory management system built with
+Java and Spring Boot. It is designed to manage products, stock balances,
+inventory movements, procurement, sales orders, reservations, and
+fulfilment.
 
-The initial release focuses on a single warehouse while maintaining an extensible architecture for future multi-warehouse operations.
+The initial release (MVP) supports **one warehouse**. The domain and
+database are designed to allow a future multi-warehouse expansion
+without introducing multi-warehouse allocation complexity into the first
+release.
 
-The system aims to maintain accurate inventory records, prevent invalid stock operations, and provide a complete audit trail of inventory changes.
+## Project status
 
-## Core Features
+**Status:** Design and documentation baseline\
+**Release target:** Single-warehouse MVP
 
-### MVP Features
+Features described as planned are not considered implemented until they
+are delivered and tested.
 
-- Product and category management
-- Warehouse management
-- Inventory balance tracking
-- Stock receiving and issuing
-- Inventory adjustments
-- Stock reservations
-- Purchase order management
-- Goods receiving
-- Sales order management
-- Order fulfilment
-- Inventory movement history
-- User authentication and authorization
-- Basic inventory reporting
+## MVP capabilities
 
-### Planned Enhancements
+-   Product and category management
+-   One active warehouse
+-   Inventory balance tracking
+-   Goods receiving
+-   Stock issuing and adjustments
+-   Stock reservations
+-   Purchase orders and goods receipts
+-   Sales orders and fulfilment
+-   Inventory movement history
+-   Authentication and role-based authorization
+-   Basic inventory reporting
 
-- Multi-warehouse inventory management
-- Inter-warehouse stock transfers
-- Hybrid inventory allocation
-- Product image management
-- Barcode and QR code integration
-- Advanced inventory analytics
+## Deferred features
 
-## Technology Stack
+-   Multiple operational warehouses and inter-warehouse transfers
+-   Cross-warehouse allocation and hybrid allocation workflow
+-   Product image uploads
+-   Barcode and QR-code workflows
+-   Advanced analytics and forecasting
+-   Kafka-based event distribution and Redis caching
 
-| Component | Technology |
-|---|---|
-| Language | Java |
-| Backend Framework | Spring Boot |
-| Database | PostgreSQL |
-| ORM | Spring Data JPA / Hibernate |
-| Database Migrations | Flyway |
-| Security | Spring Security |
-| Authentication | JWT |
-| Testing | JUnit 5, Mockito, Testcontainers |
-| Containerization | Docker |
+## Technology direction
 
-## Architectural Approach
+  Area             Technology
+  ---------------- ----------------------------------------
+  Language         Java
+  Backend          Spring Boot
+  Database         PostgreSQL
+  Persistence      Spring Data JPA / Hibernate
+  Migrations       Flyway
+  Security         Spring Security
+  Authentication   JWT (subject to final security design)
+  Testing          JUnit 5, Mockito, Testcontainers
+  Packaging        Maven
+  Runtime          Docker
 
-The application follows a modular monolith architecture.
-
-Business functionality is organized into distinct modules with clearly defined responsibilities.
-
-The initial release targets a single warehouse, with database relationships designed to support additional warehouses in future releases.
-
-## Engineering Considerations
-
-The project emphasizes:
-
-- Transactional consistency
-- Concurrency control
-- Inventory integrity
-- Database constraints
-- Idempotent operations
-- Auditability
-- Automated testing
+Exact framework and JDK versions will be pinned in the implementation
+repository.
 
 ## Documentation
 
-Detailed project documentation is available in the `docs/` directory.
+-   [Requirements](docs/requirements.md)
+-   [Architecture](docs/architecture.md)
+-   [Domain model](docs/domain-model.md)
+-   [Database design](docs/database-design.md)
+-   [Business rules](docs/business-rules.md)
+-   [API specification](docs/api-specification.md)
+-   [Testing strategy](docs/testing-strategy.md)
+-   [Deployment guide](docs/deployment.md)
+-   [Roadmap](docs/roadmap.md)
+-   [Architecture decisions](docs/decisions/README.md)
 
-## Project Status
+## Local development
 
-Under active development.
+The setup instructions will be completed alongside the first runnable
+application and Docker Compose configuration. Do not copy secrets into
+source control. Use environment variables or a local, ignored
+environment file.
 
-## Getting Started
+## Engineering principles
 
-Installation and configuration instructions will be provided as the initial implementation becomes available.
+1.  Preserve inventory integrity.
+2.  Keep stock changes transactional.
+3.  Record an auditable movement for every physical stock change.
+4.  Prevent duplicate processing of retried commands where idempotency
+    is required.
+5.  Enforce simple invariants in PostgreSQL as well as in application
+    logic.
+6.  Keep the MVP small while preserving a clear extension path.
 
 ## License
 
-To be determined.
+The project license has not yet been selected. Until a license is added,
+all rights are reserved by the copyright holder.
